@@ -1,0 +1,254 @@
+
+class Superhero:
+    """Base Superhero class with attributes and methods"""
+    
+    def __init__(self, name, real_name, power_level, primary_power):
+       
+        self._name = name
+        self._real_name = real_name
+        self._power_level = power_level
+        self._primary_power = primary_power
+        self._health = 100
+        self._is_active = True
+    
+    
+    def introduce(self):
+        return f"I am {self._name}! My power is {self._primary_power}!"
+    
+    def use_power(self):
+        if self._is_active:
+            return f"{self._name} uses {self._primary_power}! Power level: {self._power_level}"
+        return f"{self._name} is too weak to use powers!"
+    
+    def take_damage(self, damage):
+        self._health -= damage
+        if self._health <= 0:
+            self._health = 0
+            self._is_active = False
+        return f"{self._name} takes {damage} damage! Health: {self._health}"
+    
+    def reveal_identity(self):
+        return f"My secret identity is {self._real_name}!"
+    
+ 
+    def get_health(self):
+        return self._health
+    
+    def get_power_level(self):
+        return self._power_level
+
+
+
+class FlyingHero(Superhero):
+    """Flying heroes inherit from Superhero"""
+    
+    def __init__(self, name, real_name, power_level, primary_power, flight_speed):
+        super().__init__(name, real_name, power_level, primary_power)
+        self._flight_speed = flight_speed
+        self._is_flying = False
+    
+    def fly(self):
+        self._is_flying = True
+        return f"{self._name} soars through the sky at {self._flight_speed} mph! ✈️"
+    
+    def land(self):
+        self._is_flying = False
+        return f"{self._name} lands gracefully on the ground."
+    
+    def use_power(self):
+        base_power = super().use_power()
+        if self._is_flying:
+            return base_power + " (Enhanced by flight!)"
+        return base_power
+
+
+class TechHero(Superhero):
+    """Technology-based heroes"""
+    
+    def __init__(self, name, real_name, power_level, primary_power, gadget_count):
+        super().__init__(name, real_name, power_level, primary_power)
+        self._gadget_count = gadget_count
+        self._armor_active = False
+    
+    def activate_armor(self):
+        self._armor_active = True
+        return f"{self._name} activates high-tech armor! Defense increased!"
+    
+    def use_gadget(self):
+        if self._gadget_count > 0:
+            self._gadget_count -= 1
+            return f"{self._name} deploys a gadget! {self._gadget_count} gadgets remaining."
+        return f"{self._name} is out of gadgets!"
+    
+    
+    def take_damage(self, damage):
+        if self._armor_active:
+            damage = damage // 2  # Armor reduces damage
+            result = super().take_damage(damage)
+            return result + " (Damage reduced by armor!)"
+        return super().take_damage(damage)
+
+
+
+class Vehicle:
+    """Base vehicle class"""
+    
+    def __init__(self, name, speed):
+        self.name = name
+        self.speed = speed
+    
+    def move(self):
+   
+        return f"{self.name} is moving at {self.speed} mph"
+    
+    def stop(self):
+        return f"{self.name} has stopped."
+
+
+class Car(Vehicle):
+    def __init__(self, name, speed, fuel_type):
+        super().__init__(name, speed)
+        self.fuel_type = fuel_type
+    
+    def move(self):
+        return f"🚗 {self.name} is driving on the road at {self.speed} mph! Running on {self.fuel_type}."
+
+
+class Plane(Vehicle):
+    def __init__(self, name, speed, altitude):
+        super().__init__(name, speed)
+        self.altitude = altitude
+    
+    def move(self):
+        return f"✈️ {self.name} is flying through the sky at {self.speed} mph at {self.altitude} feet!"
+
+
+class Boat(Vehicle):
+    def __init__(self, name, speed, water_type):
+        super().__init__(name, speed)
+        self.water_type = water_type
+    
+    def move(self):
+        return f"🚢 {self.name} is sailing across the {self.water_type} at {self.speed} mph!"
+
+
+class Bicycle(Vehicle):
+    def __init__(self, name, speed, gear_count):
+        super().__init__(name, speed)
+        self.gear_count = gear_count
+    
+    def move(self):
+        return f"🚴 {self.name} is pedaling down the path at {self.speed} mph using {self.gear_count} gears!"
+
+
+
+class Animal:
+    def __init__(self, name, species):
+        self.name = name
+        self.species = species
+    
+    def move(self):
+        return f"{self.name} the {self.species} is moving."
+    
+    def make_sound(self):
+        return f"{self.name} makes a sound."
+
+
+class Dog(Animal):
+    def move(self):
+        return f"🐕 {self.name} is running and wagging its tail!"
+    
+    def make_sound(self):
+        return f"{self.name} barks: Woof! Woof!"
+
+
+class Fish(Animal):
+    def move(self):
+        return f"🐟 {self.name} is swimming gracefully through the water!"
+    
+    def make_sound(self):
+        return f"{self.name} makes bubbles... *blub blub*"
+
+
+class Bird(Animal):
+    def move(self):
+        return f"🐦 {self.name} is soaring through the air with outstretched wings!"
+    
+    def make_sound(self):
+        return f"{self.name} chirps melodiously: Tweet tweet!"
+
+
+
+def main():
+    print("=" * 60)
+    print("🦸 ASSIGNMENT 1: SUPERHERO CLASS DEMONSTRATION 🦸")
+    print("=" * 60)
+    
+  
+    superman = FlyingHero("Superman", "Clark Kent", 95, "Super Strength", 1000)
+    iron_man = TechHero("Iron Man", "Tony Stark", 85, "Repulsor Rays", 10)
+    wonder_woman = Superhero("Wonder Woman", "Diana Prince", 90, "Lasso of Truth")
+    
+    heroes = [superman, iron_man, wonder_woman]
+    
+    for hero in heroes:
+        print(f"\n--- {hero._name} ---")
+        print(hero.introduce())
+        print(hero.use_power())
+        print(hero.reveal_identity())
+    
+    print("\n🔥 SPECIAL ABILITIES:")
+    print(superman.fly())
+    print(iron_man.activate_armor())
+    print(iron_man.use_gadget())
+    
+    print("\n⚔️ BATTLE SIMULATION:")
+    print(superman.take_damage(30))
+    print(iron_man.take_damage(40))  # Reduced by armor
+    print(wonder_woman.take_damage(25))
+    
+    print("\n" + "=" * 60)
+    print("🚗 ACTIVITY 2: POLYMORPHISM CHALLENGE! 🚗")
+    print("=" * 60)
+    
+ 
+    vehicles = [
+        Car("Tesla Model S", 155, "electricity"),
+        Plane("Boeing 747", 570, 35000),
+        Boat("Yacht Princess", 45, "ocean"),
+        Bicycle("Mountain Bike", 25, 21)
+    ]
+    
+    print("\n🚀 VEHICLE MOVEMENT (Polymorphism in Action):")
+    for vehicle in vehicles:
+        print(vehicle.move())
+    
+  
+    animals = [
+        Dog("Buddy", "Golden Retriever"),
+        Fish("Nemo", "Clownfish"),
+        Bird("Eagle", "Bald Eagle")
+    ]
+    
+    print("\n🐾 ANIMAL MOVEMENT & SOUNDS (More Polymorphism):")
+    for animal in animals:
+        print(animal.move())
+        print(animal.make_sound())
+        print()
+    
+    print("\n✨ POLYMORPHISM MAGIC:")
+    print("Notice how each class implements move() differently!")
+    print("Same method name, different behaviors - that's polymorphism! 🎭")
+    
+   
+    print("\n🔄 TREATING ALL VEHICLES THE SAME:")
+    for vehicle in vehicles:
+        print(f"Starting {vehicle.name}...")
+        print(vehicle.move())
+        print(vehicle.stop())
+        print("-" * 30)
+
+
+
+if __name__ == "__main__":
+    main()
